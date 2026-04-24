@@ -1,0 +1,1063 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>D7K Clan · Stronghold Crusader</title>
+
+    <!-- Tailwind CSS + Google Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ---------- GLOBAL RESET & BASE ---------- */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        background: #0a0703;
+      }
+      body {
+        font-family: "Crimson Text", serif;
+        background: #0a0703;
+        color: #fef3c7;
+        overflow-x: hidden;
+        line-height: 1.5;
+      }
+      ::-webkit-scrollbar {
+        width: 5px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #1a1206;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #b45309;
+        border-radius: 3px;
+      }
+
+      /* ---------- TYPOGRAPHY & EFFECTS ---------- */
+      .font-cinzel {
+        font-family: "Cinzel", serif;
+      }
+      .font-cinzel-decorative {
+        font-family: "Cinzel Decorative", serif;
+      }
+      .text-gold {
+        color: #f59e0b;
+      }
+      .text-ember {
+        color: #fbbf24;
+      }
+      .bg-dark-shield {
+        background: linear-gradient(145deg, #1f1508 0%, #0e0903 100%);
+      }
+      .border-gold-dim {
+        border-color: rgba(245, 158, 11, 0.25);
+      }
+      .glow-text {
+        text-shadow:
+          0 0 20px rgba(245, 158, 11, 0.7),
+          0 0 45px rgba(245, 158, 11, 0.3);
+      }
+      @keyframes pulseGlow {
+        0%,
+        100% {
+          text-shadow:
+            0 0 20px rgba(245, 158, 11, 0.65),
+            0 0 45px rgba(245, 158, 11, 0.25);
+        }
+        50% {
+          text-shadow:
+            0 0 35px rgba(245, 158, 11, 1),
+            0 0 80px rgba(245, 158, 11, 0.55);
+        }
+      }
+      .animate-pulse-glow {
+        animation: pulseGlow 3s infinite ease-in-out;
+      }
+
+      /* ---------- NAVBAR ---------- */
+      #navbar {
+        transition:
+          background 0.4s,
+          backdrop-filter 0.4s,
+          box-shadow 0.4s;
+      }
+      .nav-scrolled {
+        background: rgba(8, 5, 2, 0.9);
+        backdrop-filter: blur(16px);
+        box-shadow: 0 2px 10px rgba(245, 158, 11, 0.15);
+      }
+      .nav-link {
+        position: relative;
+        transition: color 0.25s;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0%;
+        height: 1px;
+        background: #f59e0b;
+        transition: width 0.35s ease;
+      }
+      .nav-link:hover::after {
+        width: 100%;
+      }
+
+      /* ---------- 3D HERO CANVAS ---------- */
+      #heroCanvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+      }
+
+      /* ---------- MEMBER CARDS ---------- */
+      .member-card {
+        transition:
+          transform 0.45s cubic-bezier(0.2, 0.9, 0.4, 1),
+          box-shadow 0.4s;
+      }
+      .member-card:hover {
+        transform: translateY(-14px) rotateX(2deg) scale(1.02);
+        box-shadow:
+          0 30px 50px rgba(0, 0, 0, 0.8),
+          0 0 40px rgba(245, 158, 11, 0.25);
+      }
+      .member-img {
+        transition:
+          transform 0.4s ease,
+          border-color 0.3s;
+      }
+      .member-card:hover .member-img {
+        transform: scale(1.04);
+        border-color: #f59e0b;
+      }
+      .member-glow {
+        background: radial-gradient(
+          circle at 30% 30%,
+          rgba(245, 158, 11, 0.3),
+          transparent 70%
+        );
+        opacity: 0;
+        transition: opacity 0.4s;
+      }
+      .member-card:hover .member-glow {
+        opacity: 0.9;
+      }
+      .border-shimmer {
+        position: relative;
+        overflow: hidden;
+      }
+      .border-shimmer::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #f59e0b, transparent);
+        transition: left 0.6s;
+      }
+      .member-card:hover .border-shimmer::before {
+        left: 100%;
+      }
+
+      /* ---------- SCROLL ANIMATIONS ---------- */
+      .reveal {
+        opacity: 0;
+        transform: translateY(45px);
+        transition:
+          opacity 0.8s cubic-bezier(0.2, 0.9, 0.3, 1),
+          transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1);
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* decorative divider */
+      .divider-line {
+        height: 1px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          #b45309,
+          #f59e0b,
+          #b45309,
+          transparent
+        );
+      }
+    </style>
+  </head>
+  <body class="antialiased">
+    <!-- ═══════════════ NAVIGATION ═══════════════ -->
+    <nav
+      id="navbar"
+      class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 md:px-10 py-5 transition-all duration-500"
+    >
+      <div
+        class="text-3xl md:text-4xl font-cinzel-decorative font-black text-gold tracking-widest animate-pulse-glow"
+      >
+        D7K
+      </div>
+      <div
+        class="flex gap-6 md:gap-10 text-xs md:text-sm font-cinzel uppercase tracking-[0.3em] text-white/60"
+      >
+        <a href="#hero" class="nav-link hover:text-gold transition">Home</a>
+        <a href="#about" class="nav-link hover:text-gold transition">About</a>
+        <a href="#members" class="nav-link hover:text-gold transition"
+          >Warriors</a
+        >
+      </div>
+    </nav>
+
+    <!-- ═══════════════ HERO SECTION (3D CANVAS) ═══════════════ -->
+    <section
+      id="hero"
+      class="relative w-full h-screen flex items-center justify-center overflow-hidden"
+    >
+      <canvas id="heroCanvas" class="absolute inset-0 w-full h-full"></canvas>
+
+      <!-- Gradient overlay bottom -->
+      <div
+        class="absolute bottom-0 left-0 w-full h-2/5 bg-gradient-to-t from-[#0a0703] via-transparent to-transparent pointer-events-none z-10"
+      ></div>
+
+      <!-- Hero content -->
+      <div class="relative z-20 text-center px-4 max-w-4xl mx-auto">
+        <div
+          class="flex items-center justify-center gap-3 md:gap-5 mb-6 opacity-0 animate-[fadeUp_0.8s_ease_0.3s_forwards]"
+        >
+          <span
+            class="h-px w-16 md:w-24 bg-gradient-to-r from-transparent to-amber-600"
+          ></span>
+          <span
+            class="font-cinzel text-xs md:text-sm tracking-[0.4em] text-amber-500 uppercase"
+            >Est. For Honor &amp; Fun</span
+          >
+          <span
+            class="h-px w-16 md:w-24 bg-gradient-to-l from-transparent to-amber-600"
+          ></span>
+        </div>
+
+        <h1
+          class="font-cinzel-decorative font-black text-7xl md:text-9xl lg:text-[10rem] leading-none bg-gradient-to-b from-amber-100 via-amber-400 to-amber-100 bg-clip-text text-transparent drop-shadow-[0_0_35px_rgba(245,158,11,0.7)] animate-[fadeUp_0.9s_ease_0.5s_forwards] opacity-0"
+        >
+          D7K
+        </h1>
+
+        <p
+          class="font-cinzel text-sm md:text-lg tracking-[0.5em] text-amber-500 mt-3 md:mt-4 uppercase opacity-0 animate-[fadeUp_0.8s_ease_0.7s_forwards]"
+        >
+          ⚔ Stronghold Crusader Definitive Edition ⚔
+        </p>
+        <p
+          class="italic text-lg md:text-xl text-white/70 max-w-xl mx-auto mt-4 mb-8 opacity-0 animate-[fadeUp_0.8s_ease_0.9s_forwards]"
+        >
+          "We fight not for glory — but for the love of the game."
+        </p>
+        <div
+          class="flex flex-wrap gap-4 justify-center opacity-0 animate-[fadeUp_0.8s_ease_1.1s_forwards]"
+        >
+          <a
+            href="#about"
+            class="px-8 py-3 bg-gradient-to-r from-amber-700 to-amber-500 text-black font-cinzel font-bold text-xs tracking-[0.3em] uppercase hover:shadow-[0_0_30px_rgba(245,158,11,0.7)] transition-all duration-300 transform hover:-translate-y-1"
+          >
+            Our Story
+          </a>
+          <a
+            href="#members"
+            class="px-8 py-3 border border-amber-600/60 text-amber-200 font-cinzel text-xs tracking-[0.3em] uppercase hover:bg-amber-600/10 hover:border-amber-400 transition-all duration-300 transform hover:-translate-y-1"
+          >
+            Meet the Clan
+          </a>
+        </div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div
+        class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1 opacity-0 animate-[fadeIn_1s_ease_1.8s_forwards]"
+      >
+        <span
+          class="w-5 h-8 border border-amber-500/50 rounded-full flex justify-center pt-1"
+        >
+          <span
+            class="w-1.5 h-3 bg-amber-400 rounded-full animate-bounce"
+          ></span>
+        </span>
+        <span class="text-[10px] font-cinzel tracking-widest text-amber-400/60"
+          >SCROLL</span
+        >
+      </div>
+    </section>
+
+    <!-- ═══════════════ ABOUT SECTION ═══════════════ -->
+    <section
+      id="about"
+      class="relative py-24 md:py-32 px-5 md:px-10 bg-[#0a0703]"
+    >
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center reveal mb-16">
+          <p
+            class="font-cinzel text-xs tracking-[0.5em] text-amber-600 uppercase mb-3"
+          >
+            — Who We Are —
+          </p>
+          <h2
+            class="font-cinzel-decorative text-5xl md:text-7xl font-black text-amber-100 drop-shadow-[0_0_25px_rgba(245,158,11,0.3)]"
+          >
+            About D7K
+          </h2>
+          <div class="flex items-center justify-center gap-3 mt-6">
+            <span class="h-px w-12 bg-amber-700"></span>
+            <span class="w-2 h-2 bg-amber-500 rotate-45"></span>
+            <span class="h-px w-12 bg-amber-700"></span>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 md:gap-8 mb-20">
+          <div
+            class="reveal bg-[#1a1207] border border-amber-800/30 p-7 text-center hover:border-amber-500/70 transition-all duration-500"
+          >
+            <span class="text-4xl">🏰</span>
+            <h3
+              class="font-cinzel text-sm tracking-[0.3em] text-amber-500 mt-4 mb-3"
+            >
+              Our Game
+            </h3>
+            <p class="text-white/70 leading-relaxed">
+              Stronghold Crusader Definitive Edition
+            </p>
+          </div>
+          <div
+            class="reveal bg-[#1a1207] border border-amber-800/30 p-7 text-center hover:border-amber-500/70 transition-all duration-500"
+            style="transition-delay: 0.1s"
+          >
+            <span class="text-4xl">⚔️</span>
+            <h3
+              class="font-cinzel text-sm tracking-[0.3em] text-amber-500 mt-4 mb-3"
+            >
+              Our Mission
+            </h3>
+            <p class="text-white/70 leading-relaxed">
+              We play only for fun and laughter
+            </p>
+          </div>
+          <div
+            class="reveal bg-[#1a1207] border border-amber-800/30 p-7 text-center hover:border-amber-500/70 transition-all duration-500"
+            style="transition-delay: 0.2s"
+          >
+            <span class="text-4xl">🛡️</span>
+            <h3
+              class="font-cinzel text-sm tracking-[0.3em] text-amber-500 mt-4 mb-3"
+            >
+              Our Spirit
+            </h3>
+            <p class="text-white/70 leading-relaxed">Fun and excitement</p>
+          </div>
+        </div>
+
+        <div
+          class="reveal max-w-3xl mx-auto relative bg-[#120c04] border border-amber-800/40 p-8 md:p-10"
+        >
+          <div
+            class="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-amber-500"
+          ></div>
+          <div
+            class="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-amber-500"
+          ></div>
+          <p class="italic text-xl text-white/80 leading-relaxed text-center">
+            "D7K is not just a clan — it's a brotherhood of warriors who gather
+            around the battlements of Stronghold Crusader, not for trophies, but
+            simply because we love what we do."
+          </p>
+          <p
+            class="text-center text-amber-400/60 mt-4 text-sm tracking-widest font-cinzel"
+          >
+            WE FIGHT FOR THE LOVE OF THE GAME
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ MEMBERS SECTION ═══════════════ -->
+    <section
+      id="members"
+      class="relative py-24 md:py-32 px-4 md:px-8 bg-[#060302]"
+    >
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center reveal mb-16">
+          <p
+            class="font-cinzel text-xs tracking-[0.5em] text-amber-600 uppercase mb-3"
+          >
+            — The Warriors —
+          </p>
+          <h2
+            class="font-cinzel-decorative text-5xl md:text-7xl font-black text-amber-100"
+          >
+            Clan Members
+          </h2>
+          <div class="flex items-center justify-center gap-3 mt-6">
+            <span class="h-px w-12 bg-amber-700"></span>
+            <span class="w-2 h-2 bg-amber-500 rotate-45"></span>
+            <span class="h-px w-12 bg-amber-700"></span>
+          </div>
+          <p class="italic text-white/50 text-lg mt-5">
+            Eleven warriors. One clan. Bound by the siege.
+          </p>
+        </div>
+
+        <!-- Members Grid - 11 cards, large images -->
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-7"
+        >
+          <!-- Member 1: Maro (Founder) -->
+          <div
+            class="member-card reveal bg-[#1c1307] border border-amber-700/30 border-shimmer relative group"
+          >
+            <div class="relative w-full h-64 md:h-72 overflow-hidden">
+              <img
+                src="IMG/WhatsApp%20Image%202026-04-08%20at%209.55.08%20AM.jpeg"
+                alt="Maro"
+                class="w-full h-full object-cover member-img border-b border-amber-800/50"
+                onerror="
+                  this.src =
+                    'data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22400%22%20height=%22300%22%20viewBox=%220%200%20400%20300%22%3E%3Crect%20fill=%22%23231608%22%20width=%22400%22%20height=%22300%22/%3E%3Ctext%20fill=%22%23b45309%22%20font-size=%2260%22%20font-family=%22Cinzel%22%20x=%2250%25%22%20y=%2250%25%22%20dominant-baseline=%22middle%22%20text-anchor=%22middle%22%3EM%3C/text%3E%3C/svg%3E';
+                  this.style.objectFit = 'contain';
+                "
+              />
+              <div
+                class="absolute inset-0 member-glow pointer-events-none"
+              ></div>
+            </div>
+            <div class="p-5 text-center relative">
+              <span
+                class="inline-block px-4 py-1 bg-amber-700/80 text-black text-[10px] font-cinzel tracking-widest uppercase mb-2"
+                >Founder</span
+              >
+              <h3 class="font-cinzel text-xl font-bold text-amber-200 mt-1">
+                Maro
+              </h3>
+              <div class="w-10 h-px bg-amber-600/60 mx-auto my-3"></div>
+              <p class="text-white/60 text-sm leading-relaxed">
+                He didn't just build a clan — he built a brotherhood where
+                laughter echoes louder than war cries. His spirit lifts every
+                warrior, turning even the darkest sieges into moments of joy. A
+                true leader who conquers not just castles, but the hearts of his
+                entire clan
+              </p>
+              <span
+                class="text-2xl mt-3 block opacity-50 group-hover:opacity-100 transition"
+                >⚔️</span
+              >
+            </div>
+          </div>
+
+          <!-- Member 2: Silver L -->
+          <div
+            class="member-card reveal bg-[#1c1307] border border-amber-700/30 border-shimmer relative group"
+            style="transition-delay: 0.05s"
+          >
+            <div class="relative w-full h-64 md:h-72 overflow-hidden">
+              <img
+                src="IMG/si.jpg"
+                alt="Silver"
+                class="w-full h-full object-cover member-img border-b border-amber-800/50"
+                onerror="
+                  this.src =
+                    'data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22400%22%20height=%22300%22%3E%3Crect%20fill=%22%23231608%22/%3E%3Ctext%20fill=%22%23b45309%22%20font-size=%2260%22%20x=%2250%25%22%20y=%2250%25%22%20dominant-baseline=%22middle%22%20text-anchor=%22middle%22%3ES%3C/text%3E%3C/svg%3E'
+                "
+              />
+              <div class="absolute inset-0 member-glow"></div>
+            </div>
+            <div class="p-5 text-center">
+              <span
+                class="inline-block px-4 py-1 bg-amber-800/50 text-amber-300 text-[10px] font-cinzel tracking-widest uppercase"
+                >EL LEADER</span
+              >
+              <h3 class="font-cinzel text-xl font-bold text-amber-200 mt-1">
+                Silver
+              </h3>
+              <div class="w-10 h-px bg-amber-600/60 mx-auto my-3"></div>
+              <p class="text-white/60 text-sm">
+                No one understands the flow of gold and resources like Silver L.
+                He builds his empire stone by stone, playing the long game while
+                others burn out too fast. When the dust settles and castles
+                crumble, his economy still stands — unshaken, unbeaten.
+              </p>
+              <span
+                class="text-2xl mt-3 block opacity-50 group-hover:opacity-100"
+                >🛡️</span
+              >
+            </div>
+          </div>
+
+          <!-- Member 3: F R E A Z E C -->
+          <div
+            class="member-card reveal bg-[#1c1307] border border-amber-700/30 border-shimmer relative group"
+            style="transition-delay: 0.1s"
+          >
+            <div class="relative w-full h-64 md:h-72 overflow-hidden">
+              <img
+                src="IMG/frez.png"
+                alt="FREAZEC"
+                class="w-full h-full object-cover member-img"
+                onerror="
+                  this.src =
+                    'data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22400%22%20height=%22300%22%3E%3Crect%20fill=%22%23231608%22/%3E%3Ctext%20fill=%22%23b45309%22%20font-size=%2260%22%3EF%3C/text%3E%3C/svg%3E'
+                "
+              />
+              <div class="absolute inset-0 member-glow"></div>
+            </div>
+            <div class="p-5 text-center">
+              <span
+                class="inline-block px-4 py-1 bg-amber-800/50 text-amber-300 text-[10px] font-cinzel tracking-widest uppercase"
+                >Master of Compres</span
+              >
+              <h3 class="font-cinzel text-xl font-bold text-amber-200 mt-1">
+                F R E A Z E
+              </h3>
+              <div class="w-10 h-px bg-amber-600/60 mx-auto my-3"></div>
+              <p class="text-white/60 text-sm">
+                A cold-blooded tactician who crushes enemies with devastating
+                compressions. Countless soldiers have fallen beneath his
+                calculated strikes, never to rise again. When FREAZEC locks onto
+                a target, the siege ends before it even begins
+              </p>
+              <span
+                class="text-2xl mt-3 block opacity-50 group-hover:opacity-100"
+                >❄️</span
+              >
+            </div>
+          </div>
+
+          <!-- Member 4: Bat -->
+          <div
+            class="member-card reveal bg-[#1c1307] border border-amber-700/30 border-shimmer relative group"
+            style="transition-delay: 0.15s"
+          >
+            <div class="relative w-full h-64 md:h-72 overflow-hidden">
+              <img
+                src="IMG/batt.jpg"
+                alt="Bat"
+                class="w-full h-full object-cover member-img"
+                onerror="
+                  this.src =
+                    'data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22400%22%20height=%22300%22%3E%3Crect%20fill=%22%23231608%22/%3E%3Ctext%20fill=%22%23b45309%22%20font-size=%2260%22%3EB%3C/text%3E%3C/svg%3E'
+                "
+              />
+              <div class="absolute inset-0 member-glow"></div>
+            </div>
+            <div class="p-5 text-center">
+              <span
+                class="inline-block px-4 py-1 bg-amber-800/50 text-amber-300 text-[10px] font-cinzel tracking-widest uppercase"
+                >The Shadow Striker</span
+              >
+              <h3 class="font-cinzel text-xl font-bold text-amber-200 mt-1">
+                Bat
+              </h3>
+              <div class="w-10 h-px bg-amber-600/60 mx-auto my-3"></div>
+              <p class="text-white/60 text-sm">
+                He moves in silence and strikes when least expected. While
+                enemies watch the front gate, Bat has already slipped through
+                the cracks and turned the tide. A tactical ghost who rewrites
+                defeat into victory before anyone even notices
+              </p>
+              <span
+                class="text-2xl mt-3 block opacity-50 group-hover:opacity-100"
+                >🦇</span
+              >
+            </div>
+          </div>
+
+          <!-- Member 5: Omar -->
+          <div
+            class="member-card reveal bg-[#1c1307] border border-amber-700/30 border-shimmer relative group"
+            style="transition-delay: 0.2s"
+          >
+            <div class="relative w-full h-64 md:h-72 overflow-hidden">
+              <img
+                src="IMG/omar es.jpg"
+                alt="Omar"
+                class="w-full h-full object-cover member-img"
+                onerror="
+                  this.src =
+                    'data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22400%22%20height=%22300%22%3E%3Crect%20fill=%22%23231608%22/%3E%3Ctext%20fill=%22%23b45309%22%20font-size=%2260%22%3EO%3C/text%3E%3C/svg%3E'
+                "
+              />
+              <div class="absolute inset-0 member-glow"></div>
+            </div>
+            <div class="p-5 text-center">
+              <span
+                class="inline-block px-4 py-1 bg-amber-800/50 text-amber-300 text-[10px] font-cinzel tracking-widest uppercase"
+                >The Unbreakable Fortress</span
+              >
+              <h3 class="font-cinzel text-xl font-bold text-amber-200 mt-1">
+                Omar
+              </h3>
+              <div class="w-10 h-px bg-amber-600/60 mx-auto my-3"></div>
+              <p class="text-white/60 text-sm">
+                warrior whose strength is measured not in swords, but in the
+                walls that never fall. Omar's defenses are the stuff of legend —
+                enemies break against him like waves against stone. When he
+                plants his banner, that ground is his forever
+              </p>
+              <span
+                class="text-2xl mt-3 block opacity-50 group-hover:opacity-100"
+                >🏰</span
+              >
+            </div>
+          </div>
+
+          <!-- Member 6: Tawfik -->
+          <div
+            class="member-card reveal bg-[#1c1307] border border-amber-700/30 border-shimmer relative group"
+            style="transition-delay: 0.25s"
+          >
+            <div class="relative w-full h-64 md:h-72 overflow-hidden">
+              <img
+                src="IMG/twfik.webp"
+                alt="Tawfik"
+                class="w-full h-full object-cover member-img"
+                onerror="
+                  this.src =
+                    'data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22400%22%20height=%22300%22%3E%3Crect%20fill=%22%23231608%22/%3E%3Ctext%20fill=%22%23b45309%22%20font-size=%2260%22%3ET%3C/text%3E%3C/svg%3E'
+                "
+              />
+              <div class="absolute inset-0 member-glow"></div>
+            </div>
+            <div class="p-5 text-center">
+              <span
+                class="inline-block px-4 py-1 bg-amber-800/50 text-amber-300 text-[10px] font-cinzel tracking-widest uppercase"
+                >The Undisputed Champion</span
+              >
+              <h3 class="font-cinzel text-xl font-bold text-amber-200 mt-1">
+                Tawfik
+              </h3>
+              <div class="w-10 h-px bg-amber-600/60 mx-auto my-3"></div>
+              <p class="text-white/60 text-sm">
+                When the battle rages and hope fades, every eye turns to Tawfik.
+                His name has become legend within these walls — the warrior who
+                simply does not lose. In a clan full of titans, Tawfik stands
+                alone at the top
+              </p>
+              <span
+                class="text-2xl mt-3 block opacity-50 group-hover:opacity-100"
+                >🔥</span
+              >
+            </div>
+          </div>
+
+          <!-- Member 7: Abdo -->
+          <div
+            class="member-card reveal bg-[#1c1307] border border-amber-700/30 border-shimmer relative group"
+            style="transition-delay: 0.3s"
+          >
+            <div class="relative w-full h-64 md:h-72 overflow-hidden">
+              <img
+                src="IMG/abdo.jfif"
+                alt="Abdo"
+                class="w-full h-full object-cover member-img"
+                onerror="
+                  this.src =
+                    'data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22400%22%20height=%22300%22%3E%3Crect%20fill=%22%23231608%22/%3E%3Ctext%20fill=%22%23b45309%22%20font-size=%2260%22%3EA%3C/text%3E%3C/svg%3E'
+                "
+              />
+              <div class="absolute inset-0 member-glow"></div>
+            </div>
+            <div class="p-5 text-center">
+              <span
+                class="inline-block px-4 py-1 bg-amber-800/50 text-amber-300 text-[10px] font-cinzel tracking-widest uppercase"
+                >The Stubborn Storm</span
+              >
+              <h3 class="font-cinzel text-xl font-bold text-amber-200 mt-1">
+                Abdo
+              </h3>
+              <div class="w-10 h-px bg-amber-600/60 mx-auto my-3"></div>
+              <p class="text-white/60 text-sm">
+                He doesn't fall — he stumbles, he bleeds, but he rises again
+                with fire in his eyes. Abdo fights every battle like it's his
+                last, dragging victory from the jaws of defeat. You might break
+                his walls, but you will never break his will
+              </p>
+              <span
+                class="text-2xl mt-3 block opacity-50 group-hover:opacity-100"
+                >⚡</span
+              >
+            </div>
+          </div>
+
+          <!-- Members 8-11 (placeholders as requested) -->
+          <div
+            class="member-card reveal bg-[#1c1307] border border-amber-700/30 border-shimmer relative group"
+            style="transition-delay: 0.3s"
+          >
+            <div class="relative w-full h-64 md:h-72 overflow-hidden">
+              <img
+                src="IMG/mohamed.jpg"
+                alt="Abdo"
+                class="w-full h-full object-cover member-img"
+                onerror="
+                  this.src =
+                    'data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22400%22%20height=%22300%22%3E%3Crect%20fill=%22%23231608%22/%3E%3Ctext%20fill=%22%23b45309%22%20font-size=%2260%22%3EA%3C/text%3E%3C/svg%3E'
+                "
+              />
+              <div class="absolute inset-0 member-glow"></div>
+            </div>
+            <div class="p-5 text-center">
+              <span
+                class="inline-block px-4 py-1 bg-amber-800/50 text-amber-300 text-[10px] font-cinzel tracking-widest uppercase"
+                >The Savage Blade</span
+              >
+              <h3 class="font-cinzel text-xl font-bold text-amber-200 mt-1">
+                ＫＩＬＬＥＲ
+              </h3>
+              <div class="w-10 h-px bg-amber-600/60 mx-auto my-3"></div>
+              <p class="text-white/60 text-sm">
+                A beast unchained on the battlefield, ELKILLER tears through
+                enemy lines with raw fury. His enemies learn quickly — breaking
+                his walls is one thing, but breaking his spirit is impossible.
+                Ferocious, relentless, and nearly impossible to conquer
+              </p>
+              <span
+                class="text-2xl mt-3 block opacity-50 group-hover:opacity-100"
+                >⚡</span
+              >
+            </div>
+          </div>
+          <div
+            class="member-card reveal bg-[#1c1307] border border-amber-700/30 border-shimmer relative group"
+            style="transition-delay: 0.3s"
+          >
+            <div class="relative w-full h-64 md:h-72 overflow-hidden">
+              <img
+                src="IMG/venom.jfif"
+                alt="Abdo"
+                class="w-full h-full object-cover member-img"
+                onerror="
+                  this.src =
+                    'data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22400%22%20height=%22300%22%3E%3Crect%20fill=%22%23231608%22/%3E%3Ctext%20fill=%22%23b45309%22%20font-size=%2260%22%3EA%3C/text%3E%3C/svg%3E'
+                "
+              />
+              <div class="absolute inset-0 member-glow"></div>
+            </div>
+            <div class="p-5 text-center">
+              <span
+                class="inline-block px-4 py-1 bg-amber-800/50 text-amber-300 text-[10px] font-cinzel tracking-widest uppercase"
+                >The Poisoned Strike</span
+              >
+              <h3 class="font-cinzel text-xl font-bold text-amber-200 mt-1">
+                Venom
+              </h3>
+              <div class="w-10 h-px bg-amber-600/60 mx-auto my-3"></div>
+              <p class="text-white/60 text-sm">
+                Slow. Silent. Deadly. Venom doesn't rush the kill — he lets his
+                enemies feel the pressure building until there's nowhere left to
+                run. One touch from his strategy is enough to paralyze an entire
+                army.
+              </p>
+              <span
+                class="text-2xl mt-3 block opacity-50 group-hover:opacity-100"
+                >⚡</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ FOOTER ═══════════════ -->
+    <footer class="py-12 border-t border-amber-900/30 text-center bg-[#040201]">
+      <div
+        class="font-cinzel-decorative text-4xl font-black text-gold animate-pulse-glow mb-3"
+      >
+        D7K
+      </div>
+      <p class="font-cinzel text-xs tracking-[0.4em] text-white/30 uppercase">
+        Stronghold Crusader Definitive Edition
+      </p>
+      <p class="text-white/20 text-xs mt-2">
+        For the love of the game · D7K Clan
+      </p>
+    </footer>
+
+    <!-- ═══════════════ JAVASCRIPT (Embedded for single-file) ═══════════════ -->
+    <script>
+      (function () {
+        // ---------- 3D HERO CANVAS (Crusader Knight / Castle theme) ----------
+        const canvas = document.getElementById("heroCanvas");
+        const ctx = canvas.getContext("2d");
+        let width, height;
+        let particles = [];
+        let frame = 0;
+        let mouseX = 0.5,
+          mouseY = 0.5;
+
+        function resizeCanvas() {
+          width = canvas.width = canvas.offsetWidth;
+          height = canvas.height = canvas.offsetHeight;
+          initParticles();
+        }
+
+        function initParticles() {
+          particles = [];
+          const particleCount = Math.floor((width * height) / 5500);
+          for (let i = 0; i < particleCount; i++) {
+            particles.push({
+              x: Math.random() * width,
+              y: Math.random() * height,
+              radius: Math.random() * 1.8 + 0.4,
+              alpha: Math.random() * 0.6 + 0.2,
+              vx: (Math.random() - 0.5) * 0.25,
+              vy: -(Math.random() * 0.4 + 0.1),
+              phase: Math.random() * Math.PI * 2,
+              speed: Math.random() * 0.02 + 0.005,
+            });
+          }
+        }
+
+        function drawCastle(ctx, cx, baseY, scale) {
+          const s = scale;
+          ctx.save();
+          // Main body
+          ctx.fillStyle = "#1f1508";
+          ctx.fillRect(cx - 110 * s, baseY - 140 * s, 220 * s, 140 * s);
+          // Towers
+          ctx.fillRect(cx - 140 * s, baseY - 185 * s, 60 * s, 185 * s);
+          ctx.fillRect(cx + 80 * s, baseY - 185 * s, 60 * s, 185 * s);
+          // Battlements
+          ctx.fillStyle = "#2c1f0c";
+          for (let i = 0; i < 8; i++) {
+            ctx.fillRect(
+              cx - 100 * s + i * 28 * s,
+              baseY - 160 * s,
+              18 * s,
+              20 * s,
+            );
+          }
+          [[cx - 120 * s], [cx + 85 * s]].forEach(([tx]) => {
+            for (let i = 0; i < 3; i++) {
+              ctx.fillRect(tx + i * 18 * s, baseY - 205 * s, 12 * s, 18 * s);
+            }
+          });
+          // Gate
+          ctx.fillStyle = "#0a0500";
+          ctx.fillRect(cx - 24 * s, baseY - 60 * s, 48 * s, 60 * s);
+          ctx.beginPath();
+          ctx.arc(cx, baseY - 60 * s, 24 * s, Math.PI, 0);
+          ctx.fill();
+          // Glowing windows
+          const wins = [
+            [cx - 115 * s, baseY - 140 * s],
+            [cx - 115 * s, baseY - 95 * s],
+            [cx + 110 * s, baseY - 140 * s],
+            [cx + 110 * s, baseY - 95 * s],
+            [cx - 55 * s, baseY - 105 * s],
+            [cx + 55 * s, baseY - 105 * s],
+          ];
+          wins.forEach(([wx, wy]) => {
+            const grad = ctx.createRadialGradient(wx, wy, 0, wx, wy, 22 * s);
+            grad.addColorStop(0, "rgba(245,158,11,0.45)");
+            grad.addColorStop(1, "transparent");
+            ctx.fillStyle = grad;
+            ctx.fillRect(wx - 24 * s, wy - 24 * s, 48 * s, 48 * s);
+            ctx.fillStyle = "#f59e0b";
+            ctx.fillRect(wx - 5 * s, wy - 8 * s, 10 * s, 16 * s);
+          });
+          ctx.restore();
+        }
+
+        function drawKnight(ctx, x, y, s) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.scale(s, s);
+          // Crusader silhouette
+          ctx.fillStyle = "#2a1a08";
+          ctx.beginPath();
+          ctx.ellipse(0, -28, 12, 16, 0, 0, Math.PI * 2); // head/helmet
+          ctx.fill();
+          ctx.fillStyle = "#4a2c10";
+          ctx.fillRect(-5, -22, 10, 6); // visor
+          ctx.fillStyle = "#1f1104";
+          ctx.fillRect(-16, -8, 32, 28); // torso
+          ctx.fillStyle = "#2a1806";
+          ctx.fillRect(-18, 18, 36, 14); // legs
+          ctx.fillStyle = "#b45309";
+          ctx.beginPath();
+          ctx.moveTo(-2, -26);
+          ctx.lineTo(6, -26);
+          ctx.lineTo(8, -34);
+          ctx.fill(); // crest
+          ctx.fillStyle = "#1a0d02";
+          ctx.fillRect(-22, -4, 8, 24); // left arm
+          ctx.fillRect(14, -4, 8, 24); // right arm
+          // Sword
+          ctx.fillStyle = "#d1d5db";
+          ctx.fillRect(18, 12, 3, 22);
+          ctx.fillStyle = "#9ca3af";
+          ctx.fillRect(16, 10, 7, 5);
+          ctx.restore();
+        }
+
+        function animate() {
+          frame++;
+          ctx.clearRect(0, 0, width, height);
+
+          // Sky gradient
+          const gradient = ctx.createLinearGradient(0, 0, 0, height);
+          gradient.addColorStop(0, "#0b0804");
+          gradient.addColorStop(0.45, "#1b1107");
+          gradient.addColorStop(0.8, "#2b1a08");
+          gradient.addColorStop(1, "#0a0602");
+          ctx.fillStyle = gradient;
+          ctx.fillRect(0, 0, width, height);
+
+          // Stars / particles
+          particles.forEach((p) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.phase += p.speed;
+            if (p.y < -5) {
+              p.y = height + 5;
+              p.x = Math.random() * width;
+            }
+            if (p.x < 0) p.x = width;
+            if (p.x > width) p.x = 0;
+            const alpha = p.alpha * (0.55 + 0.45 * Math.sin(p.phase));
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(254,243,199,${alpha})`;
+            ctx.fill();
+          });
+
+          // Moon
+          const moonX = width * 0.16 + (mouseX - 0.5) * 12;
+          const moonY = height * 0.16;
+          ctx.beginPath();
+          ctx.arc(moonX, moonY, 34, 0, Math.PI * 2);
+          ctx.fillStyle = "#fef3c7";
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(moonX + 8, moonY - 4, 28, 0, Math.PI * 2);
+          ctx.fillStyle = "#0b0804";
+          ctx.fill();
+
+          // Mountains
+          ctx.fillStyle = "#1a1005";
+          ctx.beginPath();
+          ctx.moveTo(0, height * 0.8);
+          [
+            [0.05, 0.66],
+            [0.14, 0.57],
+            [0.23, 0.62],
+            [0.31, 0.5],
+            [0.42, 0.58],
+            [0.53, 0.45],
+            [0.64, 0.6],
+            [0.74, 0.48],
+            [0.85, 0.55],
+            [0.93, 0.51],
+            [1, 0.65],
+          ].forEach(([px, py]) => ctx.lineTo(px * width, py * height));
+          ctx.lineTo(width, height * 0.8);
+          ctx.closePath();
+          ctx.fill();
+
+          // Castle base
+          const castleX = width * 0.48 + (mouseX - 0.5) * 18;
+          const baseY = height * 0.86;
+          const scale = Math.min(width / 1000, 1.25);
+          drawCastle(ctx, castleX, baseY, scale);
+
+          // Knights moving (animation illusion)
+          for (let i = 0; i < 2; i++) {
+            const offset = frame * 0.15 + i * 80;
+            const kx = ((width * 0.2 + offset) % (width * 1.2)) - width * 0.1;
+            drawKnight(ctx, kx, baseY - 30, 0.9);
+          }
+
+          // Fog overlay
+          const fog = ctx.createLinearGradient(0, baseY - 10, 0, height);
+          fog.addColorStop(0, "rgba(15,8,3,0)");
+          fog.addColorStop(0.6, "rgba(10,6,2,0.8)");
+          fog.addColorStop(1, "#0a0703");
+          ctx.fillStyle = fog;
+          ctx.fillRect(0, baseY - 10, width, height - baseY + 10);
+
+          requestAnimationFrame(animate);
+        }
+
+        window.addEventListener("resize", resizeCanvas);
+        window.addEventListener("mousemove", (e) => {
+          mouseX = e.clientX / window.innerWidth;
+          mouseY = e.clientY / window.innerHeight;
+        });
+        resizeCanvas();
+        animate();
+      })();
+
+      // ---------- NAVBAR SCROLL EFFECT ----------
+      window.addEventListener("scroll", () => {
+        const navbar = document.getElementById("navbar");
+        if (window.scrollY > 40) {
+          navbar.classList.add("nav-scrolled");
+        } else {
+          navbar.classList.remove("nav-scrolled");
+        }
+      });
+
+      // ---------- SCROLL REVEAL (Intersection Observer) ----------
+      const revealElements = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15, rootMargin: "0px 0px -40px 0px" },
+      );
+      revealElements.forEach((el) => observer.observe(el));
+
+      // ---------- SMOOTH SCROLL FOR ANCHOR LINKS ----------
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+
+      // Manual animation keyframes injected for hero elements
+      const styleSheet = document.createElement("style");
+      styleSheet.textContent = `
+      @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+    `;
+      document.head.appendChild(styleSheet);
+    </script>
+  </body>
+</html>
